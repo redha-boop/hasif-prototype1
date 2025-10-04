@@ -1,10 +1,614 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Hasseef Prototype v12-Pro</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>:root{--brand:#5aa044;--brand-2:#f8be43}body{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif}</style>
-</head><body class="p-6">
-<h1 class="text-2xl font-bold">منصة حصيف — v12-Pro</h1>
-<p>إذا ظهرت لك هذه الصفحة فقط، فمعناه أن محتوى <code>index.html</code> لم يُنسخ كاملًا. ارجع إلى رسالة الدردشة السابقة وانسخ ملف <b>index.html</b> الكامل وضعه هنا.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>منصة حصيف — النموذج الأولي v12-Pro</title>
+
+  <!-- ألوان الهوية: أخضر #5aa044 ، أصفر/ذهبي #f8be43 -->
+  <!-- خطوط ويب احترافية (بدون خطوط الهوية) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--brand:#5aa044;--brand-2:#f8be43;--ink:#0f172a;--muted:#55627a;
+      --bg:linear-gradient(180deg,#f6fbf7 0%,#f1f5f9 100%);--card:#fff;--radius:18px}
+    *{box-sizing:border-box} html,body{height:100%}
+    body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
+      font-family:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,Segoe UI,Roboto,'Noto Kufi Arabic',sans-serif}
+    .container{max-width:1280px;margin:0 auto;padding:0 1rem}
+    .header{position:sticky;top:0;background:#ffffffd9;backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;z-index:50}
+    .card{background:var(--card);border-radius:var(--radius);padding:1.25rem;box-shadow:0 20px 50px rgba(15,23,42,.08)}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;align-items:start}
+    .hero .title{font-size:2.2rem;font-weight:800;line-height:1.2;margin:0}
+    .section-title{font-weight:800;margin-bottom:.6rem}
+    .section-muted{color:var(--muted);font-size:.95rem}
+    .badge{display:inline-block;background:#ecfccb;color:#365314;border:1px solid #d9f99d;padding:.25rem .6rem;border-radius:999px;font-size:.75rem}
+    .brand-btn{background:var(--brand);color:#fff;border-radius:12px;padding:.7rem 1.1rem;transition:.2s}
+    .brand-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(90,160,68,.25)}
+    .brand-btn.alt{background:var(--brand-2);color:#111827}
+    .table-toolbar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;margin:.5rem 0}
+    .table-search{flex:1;max-width:360px;border:1px solid #e5e7eb;border-radius:.75rem;padding:.5rem .85rem}
+    table{border-collapse:collapse;width:100%}
+    th,td{border-bottom:1px solid #e5e7eb;padding:.65rem;text-align:right}
+    thead th{background:#f8fafc;font-size:.8rem}
+    .navgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .navtile{display:block;padding:1rem;border-radius:16px;border:1px solid #e5e7eb;background:#fff;transition:.2s;text-align:right}
+    .navtile:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(15,23,42,.06)}
+    .footer{color:#55627a}
+    #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:.6rem 1rem;border-radius:12px;display:none;z-index:60}
+    .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:1rem;z-index:60}
+    .modal .panel{background:#fff;border-radius:16px;max-width:760px;width:100%;padding:1.25rem}
+    .close-x{cursor:pointer;border:none;background:#f1f5f9;border-radius:10px;padding:.3rem .6rem}
+    .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.25rem 0 1rem}
+    .tab{padding:.45rem .8rem;border-radius:10px;border:1px solid #e5e7eb;cursor:pointer}
+    .tab.active{background:#111827;color:#fff}
+    .hidden{display:none}
+    .kpi{border-radius:16px;background:linear-gradient(180deg,#eef7ef,#ffffff);padding:1rem;border:1px solid #e6f0e7}
+    .mapbox{height:300px;border:1px dashed #d1d5db;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#64748b}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="container py-3 flex items-center justify-between">
+    <a href="#/" class="flex items-center gap-3">
+      <div>
+        <div class="text-lg font-semibold">منصة حصيف — نموذج أولي</div>
+        <div class="text-xs text-slate-500">تكامل تنموي بين القطاعات</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-2 text-sm">
+      <a class="px-3 py-1 rounded-full hover:bg-slate-900 hover:text-white" href="#/">الرئيسية</a>
+      <a class="px-3 py-1 rounded-full hover:bg-slate-900 hover:text-white" href="#/login">تسجيل الدخول</a>
+      <a class="px-3 py-1 rounded-full hover:bg-slate-900 hover:text-white" href="#/select">اختيار الحساب</a>
+      <a class="px-3 py-1 rounded-full hover:bg-slate-900 hover:text-white" href="#/trainer">لوحة المدرّب/المتحدث</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container py-6">
+  <div id="app"></div>
+  <div id="toast"></div>
+</main>
+
+<footer class="container py-8 text-center text-xs footer">© Hasseef Prototype v12-Pro</footer>
+
+<script>
+/* ---------- helpers ---------- */
+const app = document.getElementById('app');
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2200); }
+function guard(){ if(!localStorage.getItem('session')) location.hash = '/login'; }
+function tableEnhance(root){
+  root.querySelectorAll('table.interactive').forEach((table)=>{
+    const toolbar=document.createElement('div');toolbar.className='table-toolbar';
+    const search=document.createElement('input');search.placeholder='ابحث...';search.className='table-search';
+    const count=document.createElement('div');count.className='text-xs';count.style.color='#55627a';
+    toolbar.appendChild(search);toolbar.appendChild(count);
+    table.parentElement.insertBefore(toolbar, table);
+    const ths=table.querySelectorAll('thead th'); let sortCol=null, asc=true;
+    ths.forEach((th,i)=>{ th.style.cursor='pointer'; th.addEventListener('click',()=>{
+      asc = sortCol===i ? !asc : true; sortCol=i;
+      const rows=[...table.tBodies[0].rows];
+      rows.sort((a,b)=>{
+        const va=a.cells[i].innerText.trim(), vb=b.cells[i].innerText.trim();
+        const na=parseFloat(va.replace(/[^\d.-]/g,'')), nb=parseFloat(vb.replace(/[^\d.-]/g,''));
+        const bothNum=!isNaN(na)&&!isNaN(nb); let cmp= bothNum ? na-nb : va.localeCompare(vb,'ar');
+        return asc?cmp:-cmp;
+      });
+      rows.forEach(r=>table.tBodies[0].appendChild(r));
+    });});
+    function filter(){ const q=search.value.toLowerCase(); let vis=0;
+      table.querySelectorAll('tbody tr').forEach(tr=>{ const ok=tr.innerText.toLowerCase().includes(q);
+        tr.style.display=ok?'':'none'; if(ok) vis++; });
+      count.textContent=vis+' / '+table.tBodies[0].rows.length+' صف';
+    }
+    search.addEventListener('input',filter); filter();
+  });
+  root.querySelectorAll('[data-open-modal]').forEach(btn=>{
+    btn.addEventListener('click',()=>{ const id=btn.dataset.openModal; const m=document.getElementById(id); if(m) m.style.display='flex'; });
+  });
+  root.querySelectorAll('[data-close-modal]').forEach(btn=>{
+    btn.addEventListener('click',()=> btn.closest('.modal').style.display='none');
+  });
+}
+function tabsEnhance(root){
+  root.querySelectorAll('.tabs').forEach(tabs=>{
+    tabs.querySelectorAll('[data-tab]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const name=btn.dataset.tab;
+        tabs.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const scope=tabs.closest('.tab-scope');
+        scope.querySelectorAll('[data-tabpanel]').forEach(p=>{ p.classList.toggle('hidden', p.dataset.tabpanel!==name); });
+      });
+    });
+  });
+}
+
+/* ---------- بيانات تجريبية ---------- */
+const JobsDB=[
+  {id:1,account:'gov',title:'محلل سياسات',dept:'التحول',city:'الرياض',type:'دوام كامل',skills:['تحليل','Excel'],postedAt:'2026-02-10',status:'مفتوح'},
+  {id:2,account:'private',title:'مطوّر Frontend',dept:'التقنية',city:'جدة',type:'عقد',skills:['JS','React'],postedAt:'2026-02-12',status:'مفتوح'},
+];
+const AppsDB=[
+  {id:11,jobId:1,applicantName:'أحمد',email:'ahmad@mail',city:'الرياض',years:3,status:'جديد',notes:''},
+  {id:12,jobId:2,applicantName:'سارة',email:'sara@mail',city:'جدة',years:2,status:'مقابلة',notes:''},
+];
+const CoopDB=[
+  {id:101,account:'gov',title:'متدرب تحليلات',domain:'بيانات',durationWeeks:12,seats:3,supervisor:'م. فهد',city:'الرياض',status:'متاح'},
+  {id:102,account:'university',title:'متدرب مختبرات',domain:'صحي',durationWeeks:8,seats:5,supervisor:'د. منى',city:'جدة',status:'متاح'},
+];
+const CoopAppsDB=[{id:201,coopId:101,studentName:'نواف',university:'جامعة الملك سعود',major:'نظم معلومات',email:'nawaf@mail',status:'جديد'}];
+
+const Courses=[{id:301,ownerAccount:'private',ownerUser:'trainer:salem',title:'تصميم عروض احترافية',mode:'حضوري',date:'2026-03-10',time:'18:00',capacity:30,price:0,cert:true,topics:['عروض','تواصل'],status:'مفتوحة'}];
+const CourseReqs=[{id:401,courseId:301,requesterName:'جمعية البيان',org:'غير ربحي',email:'org@mail',seats:10,status:'جديد'}];
+
+/* ---------- مقاطع قابلة لإعادة الاستخدام ---------- */
+function dashHeader(title, rows){
+  return `
+<section class="card mb-6">
+  <div class="section-title">${title} — الخدمات</div>
+  <div class="overflow-auto">
+    <table class="interactive"><thead><tr><th>الخدمة</th><th>الوصف</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>
+</section>`;
+}
+function sectionTable(title, headers, rows){
+  return `
+<section class="card mb-6">
+  <div class="section-title">${title}</div>
+  <div class="overflow-auto">
+    <table class="interactive">
+      <thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+  </div>
+</section>`;
+}
+
+/* ---- التوظيف ---- */
+function JobsModule(account){
+  const jobs = JobsDB.filter(j=>j.account===account);
+  return `
+<section class="card mb-6 tab-scope">
+  <div class="section-title">التوظيف</div>
+  <div class="tabs">
+    <button class="tab active" data-tab="list">الوظائف المنشورة</button>
+    <button class="tab" data-tab="post">نشر وظيفة</button>
+  </div>
+  <div data-tabpanel="list">
+    <div class="overflow-auto">
+      <table class="interactive">
+        <thead><tr><th>العنوان</th><th>الإدارة</th><th>المدينة</th><th>النوع</th><th>المهارات</th><th>الحالة</th><th>طلبات</th></tr></thead>
+        <tbody>${jobs.map(j=>`
+          <tr>
+            <td>${j.title}</td><td>${j.dept}</td><td>${j.city}</td><td>${j.type}</td>
+            <td>${j.skills.join(', ')}</td><td>${j.status}</td>
+            <td><button class="brand-btn alt text-xs" onclick="openJobApps(${j.id})">عرض</button></td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="mt-2"><button class="brand-btn" onclick="toast('تم تنزيل CSV (محاكاة)')">تنزيل CSV</button></div>
+  </div>
+  <div class="hidden" data-tabpanel="post">
+    <form class="grid md:grid-cols-3 gap-3" onsubmit="event.preventDefault(); toast('تم نشر الوظيفة');">
+      <input class="table-search" placeholder="المسمى الوظيفي">
+      <input class="table-search" placeholder="الإدارة">
+      <input class="table-search" placeholder="المدينة">
+      <select class="table-search"><option>دوام كامل</option><option>جزئي</option><option>عقد</option></select>
+      <input class="table-search md:col-span-2" placeholder="المهارات (مفصولة بفواصل)">
+      <div class="md:col-span-3"><button class="brand-btn">نشر</button></div>
+    </form>
+  </div>
+</section>
+<div id="jobAppsModal" class="modal"><div class="panel">
+  <div class="flex items-center justify-between mb-2">
+    <div class="font-semibold">طلبات التوظيف</div>
+    <button class="close-x" data-close-modal onclick="document.getElementById('jobAppsModal').style.display='none'">إغلاق</button>
+  </div>
+  <div id="jobAppsBody" class="section-muted text-sm"></div>
+</div></div>`;
+}
+window.openJobApps = (jobId)=>{
+  const list = AppsDB.filter(a=>a.jobId===jobId).map(a=>`
+    <div class="card mb-2" style="box-shadow:none;border:1px solid #e5e7eb">
+      <div class="flex justify-between"><b>${a.applicantName}</b><span class="text-xs">${a.status}</span></div>
+      <div class="text-xs">${a.email} — ${a.city} — خبرة: ${a.years} سنوات</div>
+      <div class="mt-2 flex gap-2">
+        <button class="brand-btn text-xs" onclick="toast('تم تحديد مقابلة')">مقابلة</button>
+        <button class="brand-btn alt text-xs" onclick="toast('تم إرسال عرض')">إرسال عرض</button>
+        <button class="text-xs" onclick="toast('تم الرفض')">رفض</button>
+      </div>
+    </div>`).join('') || '<div>لا توجد طلبات.</div>';
+  document.getElementById('jobAppsBody').innerHTML = list;
+  document.getElementById('jobAppsModal').style.display='flex';
+};
+
+/* ---- التدريب التعاوني ---- */
+function CoopModule(account){
+  const items = CoopDB.filter(c=>c.account===account);
+  return `
+<section class="card mb-6 tab-scope">
+  <div class="section-title">التدريب التعاوني</div>
+  <div class="tabs">
+    <button class="tab active" data-tab="coop-list">الفرص المطروحة</button>
+    <button class="tab" data-tab="coop-post">طرح فرصة تدريب</button>
+  </div>
+  <div data-tabpanel="coop-list">
+    <div class="overflow-auto">
+      <table class="interactive">
+        <thead><tr><th>العنوان</th><th>المجال</th><th>المدة (أسابيع)</th><th>المقاعد</th><th>المشرف</th><th>المدينة</th><th>الحالة</th><th>طلبات</th></tr></thead>
+        <tbody>${items.map(c=>`
+          <tr>
+            <td>${c.title}</td><td>${c.domain}</td><td>${c.durationWeeks}</td>
+            <td>${c.seats}</td><td>${c.supervisor}</td><td>${c.city}</td><td>${c.status}</td>
+            <td><button class="brand-btn alt text-xs" onclick="openCoopApps(${c.id})">عرض</button></td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="mt-2"><button class="brand-btn" onclick="toast('تم تنزيل CSV (محاكاة)')">تنزيل CSV</button></div>
+  </div>
+  <div class="hidden" data-tabpanel="coop-post">
+    <form class="grid md:grid-cols-3 gap-3" onsubmit="event.preventDefault(); toast('تم طرح الفرصة');">
+      <input class="table-search" placeholder="العنوان">
+      <input class="table-search" placeholder="المجال">
+      <input class="table-search" placeholder="المدينة">
+      <input class="table-search" placeholder="المدة بالأسابيع" type="number">
+      <input class="table-search" placeholder="المقاعد" type="number">
+      <input class="table-search" placeholder="المشرف">
+      <div class="md:col-span-3"><button class="brand-btn">نشر</button></div>
+    </form>
+  </div>
+</section>
+<div id="coopAppsModal" class="modal"><div class="panel">
+  <div class="flex items-center justify-between mb-2">
+    <div class="font-semibold">طلبات التدريب التعاوني</div>
+    <button class="close-x" data-close-modal onclick="document.getElementById('coopAppsModal').style.display='none'">إغلاق</button>
+  </div>
+  <div id="coopAppsBody" class="section-muted text-sm"></div>
+</div></div>`;
+}
+window.openCoopApps = (coopId)=>{
+  const list = CoopAppsDB.filter(a=>a.coopId===coopId).map(a=>`
+    <div class="card mb-2" style="box-shadow:none;border:1px solid #e5e7eb">
+      <div class="flex justify-between"><b>${a.studentName}</b><span class="text-xs">${a.status}</span></div>
+      <div class="text-xs">${a.university} — ${a.major} — ${a.email}</div>
+      <div class="mt-2 flex gap-2">
+        <button class="brand-btn text-xs" onclick="toast('تم القبول')">قبول</button>
+        <button class="text-xs" onclick="toast('تم الرفض')">رفض</button>
+      </div>
+    </div>`).join('') || '<div>لا توجد طلبات.</div>';
+  document.getElementById('coopAppsBody').innerHTML = list;
+  document.getElementById('coopAppsModal').style.display='flex';
+};
+
+/* ---- لوحة المدرّب/المتحدث ---- */
+const Trainer = () => {
+  const list = (cid)=>CourseReqs.filter(r=>r.courseId===cid).map(r=>`
+    <tr><td>${r.requesterName}</td><td>${r.org}</td><td>${r.email}</td><td>${r.seats}</td><td>${r.status}</td>
+    <td><button class="brand-btn text-xs" onclick="toast('تم القبول')">قبول</button>
+        <button class="text-xs" onclick="toast('تم الرفض')">رفض</button></td></tr>`).join('') || '<tr><td colspan="6">لا توجد طلبات</td></tr>';
+  return `
+<section class="card mb-6 tab-scope">
+  <div class="section-title">لوحة المدرّب/المتحدث</div>
+  <div class="tabs">
+    <button class="tab active" data-tab="my-courses">دوراتي</button>
+    <button class="tab" data-tab="new-course">إنشاء دورة/ورشة</button>
+  </div>
+  <div data-tabpanel="my-courses">
+    <div class="overflow-auto">
+      <table class="interactive">
+        <thead><tr><th>العنوان</th><th>النمط</th><th>التاريخ</th><th>الوقت</th><th>السعة</th><th>سعر</th><th>شهادة</th><th>الحالة</th><th>طلبات</th></tr></thead>
+        <tbody>
+          ${Courses.map(c=>`
+            <tr>
+              <td>${c.title}</td><td>${c.mode}</td><td>${c.date}</td><td>${c.time}</td>
+              <td>${c.capacity}</td><td>${c.price||0}</td><td>${c.cert?'نعم':'لا'}</td><td>${c.status}</td>
+              <td><button class="brand-btn alt text-xs" data-open-modal="req-${c.id}">عرض</button></td>
+            </tr>
+            <div id="req-${c.id}" class="modal"><div class="panel">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-semibold">طلبات الدورة: ${c.title}</div>
+                <button class="close-x" data-close-modal>إغلاق</button>
+              </div>
+              <div class="overflow-auto">
+                <table class="interactive">
+                  <thead><tr><th>الجهة</th><th>القطاع</th><th>البريد</th><th>مقاعد</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                  <tbody>${list(c.id)}</tbody>
+                </table>
+              </div>
+            </div></div>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-2"><button class="brand-btn" onclick="toast('تم تنزيل قائمة الحضور (CSV)')">تنزيل الحضور</button></div>
+  </div>
+  <div class="hidden" data-tabpanel="new-course">
+    <form class="grid md:grid-cols-3 gap-3" onsubmit="event.preventDefault(); toast('تم إنشاء الدورة');">
+      <input class="table-search" placeholder="عنوان الدورة">
+      <select class="table-search"><option>حضوري</option><option>عن بُعد</option></select>
+      <input class="table-search" placeholder="التاريخ (YYYY-MM-DD)">
+      <input class="table-search" placeholder="الوقت (HH:MM)">
+      <input class="table-search" placeholder="السعة" type="number">
+      <input class="table-search" placeholder="السعر (اختياري)" type="number">
+      <select class="table-search"><option>شهادة حضور: نعم</option><option>شهادة حضور: لا</option></select>
+      <input class="table-search md:col-span-3" placeholder="المحاور (مفصولة بفواصل)">
+      <div class="md:col-span-3"><button class="brand-btn">إنشاء</button></div>
+    </form>
+  </div>
+</section>
+`;};
+
+/* ---------- العروض (Views) ---------- */
+const Home = () => `
+<section class="hero mb-6">
+  <div class="card">
+    <h1 class="title">منصة حصيف للتكامل التنموي</h1>
+    <p class="section-muted">بوابة موحدة تربط الحكومة والخاص وغير الربحي والجامعات والأفراد والمانحين لتمكين حلول متسقة مع رؤية 2030.</p>
+    <div class="flex gap-2 mt-4">
+      <a class="brand-btn text-sm" href="#/login">تسجيل الدخول</a>
+      <a class="brand-btn alt text-sm" href="#/select">اختيار الحساب</a>
+    </div>
+    <div class="mt-4"><span class="badge">نسخة عرض</span>
+      <span class="text-sm section-muted">جداول تفاعلية + تبويبات + نوافذ منبثقة</span></div>
+  </div>
+  <div class="card">
+    <div class="section-title">لوحة مؤشرات عامة (تجريبي)</div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div class="kpi"><div class="font-semibold">مشاريع نشطة</div><div class="text-2xl">42</div></div>
+      <div class="kpi"><div class="font-semibold">متطوعون</div><div class="text-2xl">1,250</div></div>
+      <div class="kpi"><div class="font-semibold">فعاليات معتمدة</div><div class="text-2xl">18</div></div>
+    </div>
+    <div class="mapbox mt-3">خريطة تفاعلية (Placeholder)</div>
+  </div>
+</section>
+
+<section class="card mb-6 tab-scope">
+  <div class="section-title">آخر المستجدات</div>
+  <div class="tabs">
+    <button class="tab active" data-tab="opps">الفرص</button>
+    <button class="tab" data-tab="events">الفعاليات</button>
+    <button class="tab" data-tab="jobs">الوظائف</button>
+  </div>
+  <div data-tabpanel="opps">
+    <div class="overflow-auto">
+      <table class="interactive">
+        <thead><tr><th>النوع</th><th>العنوان</th><th>الجهة</th><th>الحالة</th></tr></thead>
+        <tbody><tr><td>منحة</td><td>تمكين الشباب</td><td>المانحون</td><td>مفتوح</td></tr>
+               <tr><td>استثمار</td><td>حاضنة ابتكار زراعي</td><td>القطاع الخاص</td><td>مطروح</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="hidden" data-tabpanel="events">
+    <div class="overflow-auto">
+      <table class="interactive">
+        <thead><tr><th>الفعالية</th><th>المنطقة</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+        <tbody><tr><td>ملتقى التحول الرقمي</td><td>الرياض</td><td>2026-03-15</td><td>قيد الاعتماد</td></tr>
+               <tr><td>منتدى الاستدامة</td><td>حائل</td><td>2026-04-02</td><td>معتمد</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="hidden" data-tabpanel="jobs">
+    <div class="overflow-auto">
+      <table class="interactive">
+        <thead><tr><th>الوظيفة</th><th>الجهة</th><th>المدينة</th><th>الحالة</th></tr></thead>
+        <tbody><tr><td>محلل بيانات</td><td>شركة تقنية</td><td>الرياض</td><td>متاحة</td></tr>
+               <tr><td>منسق برامج</td><td>جمعية</td><td>جدة</td><td>مغلقة</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>`;
+
+/* تسجيل الدخول واختيار الحساب */
+const Login = () => `
+<div class="max-w-md mx-auto card">
+  <div class="section-title">تسجيل الدخول</div>
+  <form class="grid gap-3" onsubmit="event.preventDefault(); localStorage.setItem('session','ok'); location.hash='/select';">
+    <input class="table-search" placeholder="البريد الإلكتروني">
+    <input class="table-search" placeholder="كلمة المرور" type="password">
+    <button class="brand-btn">دخول</button>
+    <div class="section-muted text-xs">* محاكاة دخول لأغراض العرض فقط.</div>
+  </form>
+</div>`;
+
+const SelectAccount = () => { guard(); return `
+<script>localStorage.removeItem('role');</script>
+<div class="card">
+  <div class="section-title">اختر نوع الحساب</div>
+  <div class="navgrid mt-2">
+    <a class="navtile" href="#/gov"><div class="font-semibold mb-1">الحكومة</div><div class="section-muted text-sm">فعاليات + مشاريع + تحديات</div></a>
+    <a class="navtile" href="#/emirate"><div class="font-semibold mb-1">الإمارة</div><div class="section-muted text-sm">محافل المنطقة + رعاية أمير المنطقة</div></a>
+    <a class="navtile" href="#/private"><div class="font-semibold mb-1">القطاع الخاص</div><div class="section-muted text-sm">CSR + الاستثمار + مرافق + مسرعات</div></a>
+    <a class="navtile" href="#/nonprofit"><div class="font-semibold mb-1">غير الربحي</div><div class="section-muted text-sm">تصنيف الجمعيات + حملات + تطوع</div></a>
+    <a class="navtile" href="#/university"><div class="font-semibold mb-1">الجامعات</div><div class="section-muted text-sm">بحوث تطبيقية + تدريب + مرافق</div></a>
+    <a class="navtile" href="#/individual"><div class="font-semibold mb-1">الأفراد</div><div class="section-muted text-sm">مبادرات + وظائف + تطوع</div></a>
+    <a class="navtile" href="#/donor"><div class="font-semibold mb-1">المانحون</div><div class="section-muted text-sm">برامج منح + محفظة + أثر</div></a>
+    <a class="navtile" href="#/adaa"><div class="font-semibold mb-1">أداء</div><div class="section-muted text-sm">مؤشرات + مراجعات + تقارير</div></a>
+  </div>
+  <div class="text-xs section-muted mt-3">* الشركاء الاستراتيجيون (مثل أداء) لا يظهر لديهم التوظيف/التدريب التعاوني.</div>
+</div>`; };
+
+/* الحسابات */
+const Gov = () => { guard(); localStorage.setItem('role','gov'); return `
+${dashHeader('الحكومة',[
+  ['إدارة الفعاليات الوطنية','اعتماد وربط بالرؤية'],
+  ['إدارة المشاريع الحكومية','ميزانية وإنجاز ومؤشرات'],
+  ['منصة التحديات والحلول','طرح تحدي → حلول → مشروع'],
+])}
+${sectionTable('الفعاليات الوطنية',['الفعالية','الحالة','التاريخ'],[['ملتقى التحول الرقمي','قيد الاعتماد','2026-03-15'],['يوم الابتكار','معتمدة','2026-04-12']])}
+${sectionTable('مشاريع حكومية',['المشروع','الميزانية','المؤشر المرتبط','الحالة'],[['خدمة موحدة','3.5M','رقمنة الخدمات','جارٍ'],['مدن ذكية','12M','تحسين جودة الحياة','قيد التعاقد']])}
+<section class="card mb-6"><div class="section-title">منصة التحديات (مختصر)</div>
+<form class="grid md:grid-cols-3 gap-3" onsubmit="event.preventDefault(); toast('تم نشر التحدي');">
+  <input class="table-search" placeholder="عنوان التحدي">
+  <input class="table-search" placeholder="القطاع">
+  <input class="table-search" placeholder="الموعد النهائي">
+  <div class="md:col-span-3"><button class="brand-btn">نشر تحدي</button></div>
+</form></section>
+${JobsModule('gov')}
+${CoopModule('gov')}
+`; };
+
+const Emirate = () => { guard(); localStorage.setItem('role','emirate'); return `
+${dashHeader('الإمارة',[
+  ['اعتماد محافل المنطقة','مسارات موافقات وتقارير'],
+  ['متابعة المشاريع التنموية','مؤشرات ومحافظات'],
+  ['طلب رعاية من أمير المنطقة','نموذج طلب + متابعة'],
+])}
+${sectionTable('إدارة المحافل',['المحفل','المنطقة','الحالة','التاريخ'],[['المنتدى التنموي الأول','حائل','قيد المراجعة','2026-02-18'],['ملتقى الاستدامة','الرياض','معتمد','2026-03-07']])}
+<section class="card mb-6"><div class="section-title">نموذج طلب رعاية أمير المنطقة</div>
+<form class="grid md:grid-cols-3 gap-3" onsubmit="event.preventDefault(); toast('تم إرسال الطلب');">
+  <input class="table-search" placeholder="اسم الفعالية/المبادرة">
+  <input class="table-search" placeholder="الجهة المنظمة">
+  <input class="table-search" placeholder="الموقع/المدينة">
+  <input class="table-search" placeholder="التاريخ (YYYY-MM-DD)">
+  <input class="table-search" placeholder="الفئة المستهدفة">
+  <input class="table-search" placeholder="القيمة المضافة للمنطقة">
+  <div class="md:col-span-3"><button class="brand-btn">إرسال الطلب</button></div>
+</form></section>
+${JobsModule('emirate')}
+${CoopModule('emirate')}
+`; };
+
+const Private = () => { guard(); localStorage.setItem('role','private'); return `
+${dashHeader('القطاع الخاص',[
+  ['ملف CSR ذكي','توثيق الأثر وإبرازه'],
+  ['فرص الاستثمار','ROI + مخاطر + حالة'],
+  ['سوق المرافق','عرض/تأجير المرافق'],
+  ['حاضنات ومسرعات الأعمال','إنشاء/تمويل/إدارة'],
+])}
+${sectionTable('مبادرات CSR',['المبادرة','الهدف','الحالة','الأثر'],[['غرس مليون شجرة','بيئي','نشطة','+22K طن CO2'],['تمكين المخرجات التقنية','تعليمي','منتهية','1200 مستفيد']])}
+${sectionTable('سوق المرافق',['المرفق','الجهة','المدينة','السعة','الحالة'],[['قاعة مؤتمرات A','شركة تقنية','الرياض','300','متاح'],['مسرح جامعي','جامعة','جدة','800','متاح']])}
+${sectionTable('حاضنات/مسرعات',['المسمى','النوع','العائد المتوقع','الحالة'],[['حاضنة ابتكار زراعي','حاضنة','8%','مطروحة'],['مسرعة طاقة نظيفة','مسرعة','12%','قيد المراجعة']])}
+${JobsModule('private')}
+${CoopModule('private')}
+`; };
+
+const Nonprofit = () => { guard(); localStorage.setItem('role','nonprofit'); return `
+${dashHeader('القطاع غير الربحي',[
+  ['تصنيف الجمعيات','جاهزية/نضج/أثر'],
+  ['إدارة المشاريع التنموية','خطط/موازنات/مؤشرات'],
+  ['حملات التبرع','أهداف/محقق/حالة'],
+  ['التطوع الاحترافي','مطابقة المهارات'],
+])}
+${sectionTable('المشاريع',['المشروع','الميزانية','الداعم','الحالة'],[['حفظ النعمة','1.2M','تمويل تنموي','قيد التمويل'],['تمكين المتطوعين','350K','مانح خاص','قيد التنفيذ']])}
+${sectionTable('حملات التبرع',['الحملة','الهدف','المحصّل','الحالة'],[['دفء الشتاء','500K','210K','نشطة'],['سقيا الماء','300K','315K','مكتملة']])}
+${JobsModule('nonprofit')}
+${CoopModule('nonprofit')}
+`; };
+
+const University = () => { guard(); localStorage.setItem('role','university'); return `
+${dashHeader('الجامعات',[
+  ['مستودع بحوث تطبيقية','بحث/فلترة/مطابقة'],
+  ['برامج التدريب التعاوني','مطابقة وتتبع الأداء'],
+  ['تسويق البرامج والبحوث','للخاص/المانحين'],
+  ['عرض المرافق الجامعية','حجز/تأجير'],
+  ['حاضنات ومسرعات جامعية','رواد/طلاب'],
+  ['دليل المدربين والمتحدثين','أعضاء هيئة التدريس وخبراء'],
+])}
+${sectionTable('فرص التدريب التعاوني',['المنشأة','التخصص','المقاعد','الحالة'],[['شركة تقنية','علوم حاسب','5','متاحة'],['مستشفى تعليمي','تمريض','8','مكتملة']])}
+${JobsModule('university')}
+${CoopModule('university')}
+`; };
+
+const Individual = () => { guard(); localStorage.setItem('role','individual'); return `
+${dashHeader('الأفراد',[
+  ['اقتراح مبادرات','قوالب جاهزة قابلة للتنفيذ'],
+  ['وظائف/تدريب/تطوع','بحث وتقديم ومتابعة'],
+  ['نظام نقاط ومكافآت','Badges/Progress'],
+  ['التسجيل كمدرّب/متحدث','إدارة دورات وطلبات'],
+])}
+${sectionTable('الفرص المتاحة',['النوع','العنوان','الجهة','الحالة'],[['وظيفة','محلل بيانات','شركة تقنية','متاحة'],['تطوع','تنظيم فعالية','جمعية','جارية']])}
+<div class="card mb-6">
+  <div class="section-title">نقاطي الحالية</div>
+  <div class="grid grid-cols-3 gap-3">
+    <div class="kpi"><div class="font-semibold">المبادرات</div><div class="text-2xl">3</div></div>
+    <div class="kpi"><div class="font-semibold">ساعات التطوع</div><div class="text-2xl">26</div></div>
+    <div class="kpi"><div class="font-semibold">الشارات</div><div class="text-2xl">4</div></div>
+  </div>
+</div>
+${JobsModule('individual')}
+${CoopModule('individual')}
+`; };
+
+const Donor = () => { guard(); localStorage.setItem('role','donor'); return `
+${dashHeader('المانحون',[
+  ['إدارة برامج المنح','فتح/فرز/اعتماد'],
+  ['محفظة منح ذكية','توزيع/التزامات'],
+  ['تقارير أثر مرئية','إنفوجرافيك'],
+])}
+${sectionTable('برامج منح مفتوحة',['البرنامج','الفئة','الميزانية','الحالة'],[['منح الابتكار الصحي','صحي','5M','مفتوح'],['تمكين الشباب','اجتماعي','2M','قيد المراجعة']])}
+${JobsModule('donor')}
+${CoopModule('donor')}
+`; };
+
+const ADAA = () => { guard(); localStorage.setItem('role','adaa'); return `
+<section class="card mb-6">
+  <div class="section-title">أداء — الشريك الاستراتيجي</div>
+  <p class="section-muted text-sm">لوحات مؤشرات تكاملية وقياس أثر تنموي، مع مراجعات أداء وتقارير قطاعية/مناطقية.</p>
+</section>
+<section class="card mb-6 tab-scope">
+  <div class="section-title">لوحات وحوكمة الأداء</div>
+  <div class="tabs">
+    <button class="tab active" data-tab="kpis">المؤشرات</button>
+    <button class="tab" data-tab="reviews">مراجعات الأداء</button>
+    <button class="tab" data-tab="reports">التقارير</button>
+  </div>
+  <div data-tabpanel="kpis">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="kpi"><div class="font-semibold">مؤشرات تكاملية (تجريبي)</div><div class="text-sm section-muted">متوسط الإنجاز، المشاريع قيد التنفيذ، توافق مع الرؤية…</div></div>
+      <div class="kpi"><div class="font-semibold">قياس أثر تنموي</div><div class="text-sm section-muted">مستفيدون مباشِرون، تخفيض التكاليف، الأثر البيئي/الاجتماعي.</div></div>
+    </div>
+    <div class="mt-4 overflow-auto">
+      <table class="interactive">
+        <thead><tr><th>المبادرة</th><th>القطاع</th><th>الجهة</th><th>نسبة الإنجاز %</th><th>توافق مع الرؤية</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td>منصة التطوع الاحترافي</td><td>غير ربحي</td><td>جمعية تنموية</td><td>78</td><td>عالٍ</td><td>جارٍ</td></tr>
+          <tr><td>حاضنة ابتكار زراعي</td><td>خاص</td><td>شركة تقنية</td><td>52</td><td>متوسط</td><td>مطروح</td></tr>
+          <tr><td>التحول الرقمي للخدمات</td><td>حكومي</td><td>وزارة خدمات</td><td>64</td><td>عالٍ</td><td>جارٍ</td></tr>
+          <tr><td>برنامج تمكين الشباب</td><td>مانحون</td><td>جهة مانحة</td><td>91</td><td>عالٍ</td><td>مكتمل</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="hidden" data-tabpanel="reviews">
+    <form onsubmit="event.preventDefault(); toast('تم فتح مراجعة أداء وإشعار الجهات');" class="grid md:grid-cols-3 gap-3 mb-4">
+      <input class="table-search" placeholder="عنوان المراجعة (مثال: مراجعة Q1 للقطاع الصحي)">
+      <select class="table-search"><option>قطاع حكومي</option><option>قطاع خاص</option><option>قطاع غير ربحي</option><option>جامعات</option><option>مانحون</option></select>
+      <input class="table-search" placeholder="نطاق زمني (مثال: 2026-Q1)">
+      <div class="md:col-span-3"><button class="brand-btn">فتح مراجعة</button></div>
+    </form>
+  </div>
+  <div class="hidden" data-tabpanel="reports">
+    <form onsubmit="event.preventDefault(); toast('تم تجهيز التقرير');" class="grid md:grid-cols-4 gap-3 mb-4">
+      <select class="table-search"><option>كل القطاعات</option><option>حكومي</option><option>خاص</option><option>غير ربحي</option><option>جامعات</option><option>مانحون</option></select>
+      <select class="table-search"><option>كل المناطق</option><option>الرياض</option><option>حائل</option><option>مكة</option><option>الشرقية</option></select>
+      <select class="table-search"><option>كل الأنواع</option><option>مشاريع</option><option>فعاليات</option><option>مبادرات</option></select>
+      <input class="table-search" placeholder="الفترة (مثال: 2025-2026)">
+      <div class="md:col-span-4"><button class="brand-btn">تجهيز التقرير</button></div>
+    </form>
+  </div>
+</section>
+`; };
+
+/* ---------- الراوتر ---------- */
+const routes = {
+  '/': Home, '/login': Login, '/select': SelectAccount,
+  '/gov': Gov, '/emirate': Emirate, '/private': Private,
+  '/nonprofit': Nonprofit, '/university': University,
+  '/individual': Individual, '/donor': Donor,
+  '/adaa': ADAA, '/trainer': Trainer,
+};
+function render(){
+  const path = location.hash.replace('#','') || '/';
+  const view = routes[path] || Home;
+  app.innerHTML = view();
+  tableEnhance(app);
+  tabsEnhance(app);
+}
+window.addEventListener('hashchange', render);
+window.addEventListener('load', render);
+</script>
+</body>
+</html>
